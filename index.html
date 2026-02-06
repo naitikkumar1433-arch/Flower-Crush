@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Crush 💖</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#1c0f1f,#2d1a2f);
+    color:white;
+    text-align:center;
+    overflow:hidden;
+}
+
+h1{
+    margin-top:20px;
+    color:#ff6fae;
+    font-size:32px;
+}
+
+#choose{
+    font-size:18px;
+    color:#ffc9e3;
+}
+
+/* Flower grid */
+.flowers{
+    display:grid;
+    grid-template-columns: repeat(3,1fr);
+    gap:15px;
+    padding:20px;
+    z-index:2;
+    position:relative;
+}
+
+.flower{
+    background:#000;
+    border-radius:20px;
+    padding:20px;
+    font-size:40px;
+    cursor:pointer;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-10px);}
+    100%{transform:translateY(0);}
+}
+
+/* POPUP BACKGROUND */
+.popup{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.7);
+    z-index:10;
+}
+
+/* POPUP BOX */
+.popup-content{
+    background:#2d1a2f;
+    color:#ffd6ec;
+    width:85%;
+    max-width:350px;
+    margin:120px auto;
+    padding:20px;
+    border-radius:20px;
+    box-shadow:0 0 20px #ff4f9a;
+    animation: zoom 0.3s ease;
+}
+
+@keyframes zoom{
+    from{transform:scale(0.7);}
+    to{transform:scale(1);}
+}
+
+.close{
+    color:#ff6fae;
+    font-size:24px;
+    float:right;
+    cursor:pointer;
+}
+
+#popupText{
+    margin-top:15px;
+    font-size:18px;
+    line-height:1.6;
+}
+
+/* Heart rain */
+.heart{
+    position:absolute;
+    color:#ff4f9a;
+    font-size:20px;
+    animation: fall 5s linear infinite;
+}
+
+@keyframes fall{
+    0%{transform:translateY(-10vh); opacity:1;}
+    100%{transform:translateY(110vh); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<h1>💖 My Crush 💖</h1>
+<p id="choose">🌸 Choose one flower 🌸</p>
+
+<div class="flowers">
+    <div class="flower" onclick="openPopup(0)">🌹</div>
+    <div class="flower" onclick="openPopup(1)">🌸</div>
+    <div class="flower" onclick="openPopup(2)">🌼</div>
+    <div class="flower" onclick="openPopup(3)">🌺</div>
+    <div class="flower" onclick="openPopup(4)">🌻</div>
+    <div class="flower" onclick="openPopup(5)">🌷</div>
+    <div class="flower" onclick="openPopup(6)">💐</div>
+    <div class="flower" onclick="openPopup(7)">🥀</div>
+    <div class="flower" onclick="openPopup(8)">🌹</div>
+    <div class="flower" onclick="openPopup(9)">🌸</div>
+    <div class="flower" onclick="openPopup(10)">🌼</div>
+    <div class="flower" onclick="openPopup(11)">🌺</div>
+    <div class="flower" onclick="openPopup(12)">🌻</div>
+    <div class="flower" onclick="openPopup(13)">🌷</div>
+    <div class="flower" onclick="openPopup(14)">💐</div>
+</div>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+  <div class="popup-content">
+    <span class="close" onclick="closePopup()">×</span>
+    <div id="popupText"></div>
+  </div>
+</div>
+
+<script>
+let shayari = [
+"🌸 Tumhari ek muskaan pe hum haar jaate hain<br>Dil kya cheez hai, jaan bhi vaar jaate hain<br>Bas tum saath raho 💖",
+
+"🌹 Tum paas ho ya door ho<br>Tumhara ehsaas saath rehta hai<br>Isi ko pyaar kehte hain 💕",
+
+"🌼 Har phool me tum yaad aate ho<br>Har khwaab me tum nazar aate ho<br>Dil sirf tumhe chahta hai ✨",
+
+"🌺 Tumhari baatein dil chhoo jaati hain<br>Yaadein sukoon de jaati hain<br>Tum meri duniya ho 🤍",
+
+"🌻 Tum ho to sab kuch hai<br>Tum na ho to kuch bhi nahi<br>Tum meri khushi ho 😍",
+
+"🌷 Tumhara hona hi kaafi hai<br>Kisi wajah ki zarurat nahi<br>Bas saath rehna 💘",
+
+"💐 Tumhari ek jhalak kaafi hoti hai<br>Dil tez dhadakne lagta hai<br>Ishq yehi hai 💓",
+
+"🥀 Tumse baat na ho to din adhoora<br>Tumhari awaaz sukoon deti hai<br>Tum meri aadat ho 💞",
+
+"🌹 Tumhari aankhon ka jaadu<br>Dil ko apna bana leta hai<br>Hum haar gaye 💗",
+
+"🌸 Tumhara naam dil pe likha<br>Har saans me tum ho<br>Kabhi door na jana 💝",
+
+"🌼 Tum saath ho to himmat hai<br>Har mushkil aasaan lagti hai<br>Tum meri taaqat ho 💖",
+
+"🌺 Yaadon ka safar tumse hai<br>Dil sirf tumhe dhoondhta hai<br>Tum mere ho 💫",
+
+"🌻 Tumhari hansi meri jaan<br>Tumhari khushi meri pehchaan<br>Tum meri duniya 🌍",
+
+"🌷 Tumse milke yakeen hua<br>Mohabbat sach hoti hai<br>Aur wo tumse 💘",
+
+"💐 Tumhara saath kaafi hai<br>Baaki duniya bekaar hai<br>Tum ho to sab kuch 💞"
+];
+
+function openPopup(i){
+    document.getElementById("popupText").innerHTML =
+    "💖 My Crush for you 💖<br><br>" + shayari[i];
+    document.getElementById("popup").style.display="block";
+}
+
+function closePopup(){
+    document.getElementById("popup").style.display="none";
+}
+
+/* Heart rain */
+setInterval(()=>{
+    let heart = document.createElement("div");
+    heart.innerHTML="❤️";
+    heart.className="heart";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(15+Math.random()*20)+"px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),5000);
+},400);
+</script>
+
+</body>
+</html>
